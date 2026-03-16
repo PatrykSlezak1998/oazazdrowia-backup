@@ -1,0 +1,81 @@
+{% extends "patients/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<div style="text-align:center; margin-top:60px;">
+
+    <h1 style="font-size:48px; margin-bottom:40px;">I50 Kwalifikacja flozyn</h1>
+
+    {% if stage == 1 %}
+        <div style="font-size:28px; font-weight:bold; color:white; background:#28a745; padding:30px; border-radius:15px; max-width:800px; margin:0 auto;">
+            Wynik satysfakcjonujący, brak potrzeby na dalszą analizę
+        </div>
+
+    {% else %}
+        <!-- NYHA z kolorami zgodnymi z menu wyboru -->
+        <div class="nyha-display nyha{{ stage }}">
+            NYHA {{ stage }}
+        </div>
+
+        <p style="font-size:22px; font-weight:500; margin-bottom:25px;">Proszę wprowadzić PESEL pacjenta do dalszej analizy.</p>
+
+        <form method="get" action="{% url 'i50_patient_profile' %}" style="margin-bottom:20px;">
+            <input type="hidden" name="nyha_level" value="{{ stage }}">
+            <input type="text" name="pesel" placeholder="Wprowadź PESEL" maxlength="11" value="{{ searched_pesel|default:'' }}" required
+                   style="padding:12px; font-size:18px; border-radius:8px; border:1px solid #ccc; width:250px; text-align:center;">
+            <br><br>
+            <button type="submit" style="padding:8px 20px; font-size:14px; border-radius:6px; border:none; background:#1e90ff; color:white; cursor:pointer;">
+                Zatwierdź
+            </button>
+        </form>
+
+        {% if error_message %}
+            <div style="color:white; background:#e74c3c; padding:15px; border-radius:10px; max-width:600px; margin:20px auto; font-size:18px;">
+                {{ error_message }}
+            </div>
+        {% endif %}
+
+        {% if patient_profile %}
+            <div style="text-align:left; max-width:800px; margin:30px auto; padding:20px; border:1px solid #ccc; border-radius:10px; background:#f9f9f9;">
+                <h2>Dane pacjenta</h2>
+                <ul>
+                    {% for key, value in patient_profile.items %}
+                        <li><strong>{{ key }}:</strong> {{ value }}</li>
+                    {% endfor %}
+                </ul>
+
+                {% if patient_profile.GRUPA_LEKÓW or patient_profile.GRUPA_LEKÓW is not None %}
+                    <p><strong>Przyjmowane leki:</strong> {{ patient_profile.GRUPA_LEKÓW }}</p>
+                {% endif %}
+
+                {% if suggestion %}
+                    <p style="font-weight:bold; color:#e67e22;">Sugestia kolejnego leku: {{ suggestion }}</p>
+                {% endif %}
+            </div>
+        {% endif %}
+
+    {% endif %}
+
+</div>
+
+<style>
+/* Kolory tła NYHA zgodnie z menu wyboru */
+.nyha-display {
+    font-size:28px;
+    font-weight:bold;
+    padding:25px 40px;
+    border-radius:12px;
+    color:white;
+    display:inline-block;
+    margin-bottom:25px;
+}
+
+/* Indywidualne kolory dla każdego poziomu */
+.nyha1 { background-color: #27ae60; }  /* zielony */
+.nyha2 { background-color: #f1c40f; color:black; }  /* żółty z czarnym tekstem */
+.nyha3 { background-color: #e67e22; }  /* pomarańczowy */
+.nyha4 { background-color: #e74c3c; }  /* czerwony */
+</style>
+
+{% endblock %}

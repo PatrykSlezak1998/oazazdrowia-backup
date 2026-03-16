@@ -1,0 +1,22 @@
+{% extends "patients/base.html" %}
+
+{% block content %}
+<div style="max-width:600px; margin:80px auto; text-align:center; padding:30px; border:1px solid #ccc; border-radius:12px; background:#f9f9f9;">
+    <h2>Potwierdzenie usunięcia rekordu NYHA</h2>
+    <p style="font-size:18px; margin:20px 0;">
+        Czy na pewno chcesz usunąć rekord NYHA {{ record.nyha_level }} dla pacjenta <strong>{{ record.patient.patient_name }}</strong>?
+    </p>
+
+    <form method="post" style="display:inline-block;">
+        {% csrf_token %}
+        <button type="submit" style="padding:10px 20px; font-size:16px; border:none; border-radius:6px; background:#e74c3c; color:white; font-weight:bold; cursor:pointer;">
+            Tak, usuń
+        </button>
+    </form>
+
+    <a href="{% url 'i50_patient_profile' %}?pesel={{ record.patient.data.IDENTYFIKATOR }}" 
+       style="padding:10px 20px; font-size:16px; background:#2c3e50; color:white; border-radius:6px; text-decoration:none; font-weight:bold; margin-left:15px;">
+       Anuluj
+    </a>
+</div>
+{% endblock %}

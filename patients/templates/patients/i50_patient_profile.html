@@ -1,0 +1,63 @@
+{% extends 'patients/base.html' %}
+
+{% block content %}
+<div style="max-width:900px; margin:40px auto;">
+
+    <h2>Profil pacjenta: {{ patient_profile.PACJENT }}</h2>
+
+    <table style="border-collapse: collapse; width:100%; margin-bottom:20px;">
+        <tr>
+            <th style="border:1px solid #ddd; padding:8px; text-align:left;">PESEL</th>
+            <td style="border:1px solid #ddd; padding:8px;">{{ patient_profile.IDENTYFIKATOR }}</td>
+        </tr>
+        <tr>
+            <th style="border:1px solid #ddd; padding:8px; text-align:left;">Aktualnie przyjmowane leki</th>
+            <td style="border:1px solid #ddd; padding:8px;">{{ grupa_lekow }}</td>
+        </tr>
+    </table>
+
+    <h3>Sugestia kolejnego leku:</h3>
+    <p style="font-size:16px; color:#2c3e50; font-weight:bold;">
+        {{ suggestion }}
+    </p>
+
+    {% if suggested_drug %}
+    <button id="showDrugBtn" style="padding:8px 16px; font-size:16px; background:#1e90ff; color:white; border:none; border-radius:6px; cursor:pointer;">
+        Proponowany lek
+    </button>
+    <p id="drugText" style="margin-top:10px; font-size:16px; font-weight:bold; color:#e67e22; display:none;">
+        {{ suggested_drug }}
+    </p>
+    {% endif %}
+
+    <h3 style="margin-top:30px;">Historia NYHA</h3>
+    {% if history %}
+        <ul style="list-style:none; padding-left:0;">
+            {% for record in history %}
+                <li style="margin-bottom:10px; border:1px solid #ddd; padding:8px; border-radius:6px; display:flex; justify-content:space-between; align-items:center;">
+                    <span>NYHA {{ record.nyha_level }} – {{ record.added_at|date:"d M Y, H:i" }}</span>
+                    <a href="{% url 'confirm_delete_nyha' record.id %}" 
+                       style="padding:6px 12px; background:#e74c3c; color:white; border-radius:6px; text-decoration:none; font-weight:bold;">
+                        Usuń
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>Brak zapisanych poziomów NYHA dla tego pacjenta.</p>
+    {% endif %}
+
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const btn = document.getElementById('showDrugBtn');
+    const drugText = document.getElementById('drugText');
+    if(btn){
+        btn.addEventListener('click', function(){
+            drugText.style.display = (drugText.style.display === "none") ? "block" : "none";
+        });
+    }
+});
+</script>
+{% endblock %}																	

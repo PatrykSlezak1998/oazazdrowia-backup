@@ -1,0 +1,174 @@
+{% extends 'patients/base.html' %}
+
+{% block content %}
+
+<div style="max-width:900px; margin:0 auto; margin-top:50px;">
+
+<h1 style="font-size:42px; margin-bottom:30px; text-align:center;">
+Profil pacjenta: {{ patient_profile.PACJENT }}
+</h1>
+
+<table style="border-collapse: collapse; width:100%; margin-bottom:20px;">
+<tr>
+<th style="border:1px solid #ddd; padding:8px; text-align:left;">PESEL</th>
+<td style="border:1px solid #ddd; padding:8px;">{{ patient_profile.IDENTYFIKATOR }}</td>
+</tr>
+
+<tr>
+<th style="border:1px solid #ddd; padding:8px; text-align:left;">Aktualnie przyjmowane leki</th>
+<td style="border:1px solid #ddd; padding:8px;">{{ grupa_lekow }}</td>
+</tr>
+</table>
+
+<h3>Sugestia kolejnego leku:</h3>
+
+<p style="font-size:16px; color:#2c3e50; font-weight:bold;">
+{{ suggestion }}
+</p>
+
+{% if suggested_drug %}
+<button id="showDrugBtn"
+style="padding:8px 16px; font-size:16px; background:#1e90ff; color:white; border:none; border-radius:6px; cursor:pointer;">
+Proponowany lek
+</button>
+
+<p id="drugText"
+style="margin-top:10px; font-size:16px; font-weight:bold; color:#e67e22; display:none;">
+{{ suggested_drug }}
+</p>
+{% endif %}
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const btn = document.getElementById('showDrugBtn');
+    const drugText = document.getElementById('drugText');
+    if(btn){
+        btn.addEventListener('click', function(){
+            drugText.style.display = (drugText.style.display === "none") ? "block" : "none";
+        });
+    }
+});
+</script>
+
+<div style="margin-top:30px; text-align:center;">
+
+<h2 style="font-size:28px; margin-bottom:20px;">
+Dodaj nowy poziom NYHA
+</h2>
+
+<form method="post" id="nyhaForm">
+{% csrf_token %}
+
+<div class="nyha-buttons">
+<label class="nyha-btn nyha-1">
+<input type="radio" name="nyha_level" value="1">
+<strong>I</strong> | Brak ograniczenia aktywności fizycznej
+<div style="font-size:18px; font-weight:normal; margin-top:8px;">
+Objawy tylko przy bardzo dużym wysiłku
+</div>
+</label>
+
+<label class="nyha-btn nyha-2">
+<input type="radio" name="nyha_level" value="2">
+<strong>II</strong> | Niewielkie ograniczenie aktywności fizycznej
+<div style="font-size:18px; font-weight:normal; margin-top:8px;">
+Szybki marsz, schody, większy wysiłek
+</div>
+</label>
+
+<label class="nyha-btn nyha-3">
+<input type="radio" name="nyha_level" value="3">
+<strong>III</strong> | Znaczne ograniczenie aktywności fizycznej
+<div style="font-size:18px; font-weight:normal; margin-top:8px;">
+Przejście 100–200 m lub wejście na piętro
+</div>
+</label>
+
+<label class="nyha-btn nyha-4">
+<input type="radio" name="nyha_level" value="4">
+<strong>IV</strong> | Objawy w spoczynku
+<div style="font-size:18px; font-weight:normal; margin-top:8px;">
+Trudności przy podstawowych czynnościach
+</div>
+</label>
+</div>
+
+<div style="margin-top:20px; text-align:center;">
+<button type="submit"
+        style="padding:12px 30px; font-size:20px; background:#27ae60; color:white; border:none; border-radius:10px; font-weight:bold; cursor:pointer;">
+Zapisz
+</button>
+</div>
+
+</form>
+</div>
+
+<div style="margin-top:50px;">
+
+<h2 style="font-size:28px; margin-bottom:20px;">
+Historia NYHA
+</h2>
+
+{% if history and history|length > 0 %}
+<ul style="list-style:none; padding-left:0;">
+{% for record in history %}
+<li style="margin-bottom:15px; font-size:18px; display:flex; justify-content:space-between; align-items:center; border:1px solid #ddd; padding:12px 20px; border-radius:10px;">
+<div>
+<strong>NYHA {{ record.nyha_level }}</strong> — {{ record.added_at|date:"d M Y, H:i" }}
+</div>
+<a href="{% url 'confirm_delete_nyha' record.id %}"
+   style="background:#e74c3c; color:white; border:none; padding:8px 15px; border-radius:8px; cursor:pointer; text-decoration:none;">
+Usuń
+</a>
+</li>
+{% endfor %}
+</ul>
+{% else %}
+<p style="font-size:18px; color:#555;">
+Brak zapisanych poziomów NYHA dla tego pacjenta.
+</p>
+{% endif %}
+
+</div>
+</div>
+
+<style>
+.nyha-buttons{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:25px;
+max-width:950px;
+margin:0 auto;
+}
+
+.nyha-btn{
+padding:25px;
+font-size:20px;
+border-radius:14px;
+font-weight:bold;
+display:block;
+cursor:pointer;
+transition:transform 0.2s, background-color 0.2s;
+color:white;
+}
+
+/* Kolory przycisków odpowiadające I50 */
+.nyha-btn.nyha-1{ background-color:#1abc9c; } /* zielony */
+.nyha-btn.nyha-2{ background-color:#f1c40f; } /* żółty */
+.nyha-btn.nyha-3{ background-color:#e67e22; } /* pomarańczowy */
+.nyha-btn.nyha-4{ background-color:#e74c3c; } /* czerwony */
+
+.nyha-btn:hover{
+transform:scale(1.05);
+}
+
+.nyha-btn input{
+display:none;
+}
+
+.nyha-btn:has(input:checked){
+outline:3px solid #34495e; /* zaznaczenie na ciemnoszary */
+}
+</style>
+
+{% endblock %}

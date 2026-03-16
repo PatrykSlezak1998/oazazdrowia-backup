@@ -1,0 +1,33 @@
+{% extends 'patients/base.html' %}
+{% block content %}
+<div style="max-width:800px; margin:50px auto;">
+    <h2>Zaimportowane pliki</h2>
+
+    {% if files %}
+        <table style="width:100%; border-collapse:collapse; text-align:left; margin-top:20px;">
+            <thead>
+                <tr>
+                    <th>Plik</th>
+                    <th>Kategoria</th>
+                    <th>Data przesłania</th>
+                    <th>Akcje</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for f in files %}
+                <tr style="border-bottom:1px solid #ccc;">
+                    <td>{{ f.file.name|slice:"8:" }}</td>
+                    <td>{{ f.category }}</td>
+                    <td>{{ f.uploaded_at }}</td>
+                    <td>
+                        <a href="{% url 'delete_file' f.id %}" style="color:red; font-weight:bold;">Usuń</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>Brak zaimportowanych plików.</p>
+    {% endif %}
+</div>
+{% endblock %}

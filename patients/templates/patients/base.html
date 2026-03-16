@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Kwalifikacje do Flozyn</title>
+
+<style>
+
+body{
+font-family:Arial,sans-serif;
+margin:0;
+padding:0;
+background:#f0f2f5;
+color:#333;
+}
+
+
+/* ===== HEADER ===== */
+
+header{
+background:#1e1e2f;
+color:#fff;
+padding:0 40px;
+height:100px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+box-shadow:0 2px 8px rgba(0,0,0,0.3);
+}
+
+
+/* LEWA STRONA MENU */
+
+.nav-left{
+display:flex;
+gap:30px;
+align-items:center;
+}
+
+.nav-left a{
+color:#fff;
+text-decoration:none;
+padding:18px 35px;
+background:#3a3a5e;
+border-radius:12px;
+font-weight:bold;
+font-size:22px;
+transition:background 0.3s,transform 0.2s;
+}
+
+.nav-left a:hover{
+background:#56568a;
+transform:scale(1.08);
+}
+
+
+/* ===== USER INFO ===== */
+
+.user-info{
+display:flex;
+align-items:center;
+gap:15px;
+font-size:16px;
+}
+
+.profile-button{
+padding:10px 18px;
+border-radius:8px;
+background:#1e90ff;
+color:white;
+text-decoration:none;
+font-weight:bold;
+transition:background 0.3s,transform 0.2s;
+}
+
+.profile-button:hover{
+background:#1c86ee;
+transform:scale(1.05);
+}
+
+.logout-button{
+padding:10px 18px;
+border-radius:8px;
+border:none;
+background:#c0392b;
+color:white;
+font-weight:bold;
+cursor:pointer;
+transition:background 0.3s,transform 0.2s;
+}
+
+.logout-button:hover{
+background:#e74c3c;
+transform:scale(1.05);
+}
+
+
+/* ===== MAIN ===== */
+
+main{
+padding:40px;
+position:relative;
+}
+
+
+/* ===== PRZYCISK POWRÓT ===== */
+
+.back-button{
+position:absolute;
+left:10px;
+top:10px;
+}
+
+.back-button button{
+padding:8px 16px;
+font-size:14px;
+border-radius:8px;
+border:none;
+background:#6c757d;
+color:white;
+cursor:pointer;
+transition:background 0.3s,transform 0.2s;
+}
+
+.back-button button:hover{
+background:#5a6268;
+transform:scale(1.05);
+}
+
+
+/* ===== STRONA GŁÓWNA ===== */
+
+.page-title{
+text-align:center;
+margin-top:140px;
+}
+
+.page-title h1{
+font-size:66px;
+margin-bottom:30px;
+color:#1e1e2f;
+}
+
+.page-title p{
+font-size:22px;
+max-width:900px;
+margin:0 auto;
+color:#555;
+line-height:1.6;
+}
+
+
+/* ===== KATEGORIE ===== */
+
+.category-buttons{
+display:flex;
+justify-content:center;
+gap:75px;
+margin-top:85px;
+flex-wrap:wrap;
+}
+
+.category-buttons a{
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+width:260px;
+height:140px;
+
+font-size:40px;
+background:#1c86ee;
+color:#fff;
+
+border-radius:40px;
+text-decoration:none;
+font-weight:bold;
+
+box-shadow:0 15px 25px rgba(0,0,0,0.25);
+
+transition:transform 0.2s,box-shadow 0.2s;
+}
+
+.category-buttons a:hover{
+transform:translateY(-6px);
+box-shadow:0 12px 22px rgba(0,0,0,0.35);
+}
+
+
+/* ===== NAGŁÓWKI ===== */
+
+h2{
+text-align:center;
+color:#1e1e2f;
+}
+
+
+/* ===== FORMULARZE ===== */
+
+form{
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:15px;
+margin-top:20px;
+}
+
+input[type="file"],select{
+padding:12px;
+font-size:18px;
+border-radius:8px;
+border:1px solid #ccc;
+}
+
+input[type="submit"],button{
+padding:16px 35px;
+font-size:18px;
+border-radius:10px;
+border:none;
+background:#1e90ff;
+color:#fff;
+font-weight:bold;
+cursor:pointer;
+transition:background 0.3s,transform 0.2s;
+}
+
+input[type="submit"]:hover,button:hover{
+background:#1c86ee;
+transform:scale(1.05);
+}
+
+
+/* ===== TABELA ===== */
+
+table{
+width:100%;
+max-width:1000px;
+border-collapse:collapse;
+margin-top:20px;
+box-shadow:0 4px 8px rgba(0,0,0,0.1);
+}
+
+th,td{
+padding:12px 15px;
+border:1px solid #ddd;
+}
+
+thead tr{
+background:linear-gradient(90deg,#1e1e2f,#3a3a5e);
+color:#fff;
+text-align:left;
+}
+
+tbody tr:nth-child(even){
+background:#f4f4f4;
+}
+
+tbody tr:hover{
+background:#d1e0ff;
+}
+
+</style>
+</head>
+
+
+<body>
+
+<header>
+
+<div class="nav-left">
+
+<a href="{% url 'home' %}">Menu główne</a>
+<a href="{% url 'import_data' %}">Import</a>
+<a href="{% url 'manage_files' %}">Zarządzaj plikami</a>
+
+</div>
+
+
+<div class="user-info">
+
+<span>Zalogowany jako: <strong>{{ request.user.username }}</strong></span>
+
+<a href="{% url 'profile_settings' %}" class="profile-button">
+Ustawienia profilu
+</a>
+
+<form method="post" action="{% url 'logout' %}" style="margin:0;">
+    {% csrf_token %}
+    <button type="submit" class="logout-button">Wyloguj się</button>
+</form>
+
+</div>
+
+</header>
+
+
+<main>
+
+{% if messages %}
+<div style="
+max-width:800px;
+margin:20px auto;
+padding:15px;
+background:#d4edda;
+color:#155724;
+border-radius:10px;
+font-weight:bold;
+text-align:center;
+">
+{% for message in messages %}
+{{ message }}
+{% endfor %}
+</div>
+{% endif %}
+    
+{% if request.path != "/" %}
+<div class="back-button">
+<button onclick="window.history.back()">← Powrót</button>
+</div>
+{% endif %}
+
+{% if request.path == "/" %}
+<div class="page-title">
+<h1>Kwalifikacje do Flozyn</h1>
+<p>
+Ta strona pozwala skonsultować listy osób z chorobami przewlekłymi E11, I50 i N18
+które spełniają warunki i kwalifikują się do przyjęcia flozyn za darmo
+lub ze zniżką.
+</p>
+</div>
+{% endif %}
+
+{% block content %}{% endblock %}
+
+</main>
+
+
+<div id="sessionWarning" style="
+display:none;
+position:fixed;
+bottom:20px;
+right:20px;
+background:#1e1e2f;
+color:white;
+padding:20px;
+border-radius:12px;
+box-shadow:0 10px 25px rgba(0,0,0,0.4);
+font-size:16px;
+z-index:9999;">
+
+Twoja sesja wygaśnie za <span id="sessionCountdown">60</span> sekund.
+
+<br><br>
+
+<button onclick="extendSession()" style="
+padding:10px 20px;
+background:#1e90ff;
+border:none;
+border-radius:8px;
+color:white;
+font-weight:bold;
+cursor:pointer;">
+Przedłuż sesję
+</button>
+
+</div>
+
+
+<script>
+
+const SESSION_TIME = 900;
+const WARNING_TIME = 60;
+
+let inactivityTimer;
+let warningTimer;
+let countdownInterval;
+let countdown = WARNING_TIME;
+
+function resetTimers(){
+
+clearTimeout(inactivityTimer);
+clearTimeout(warningTimer);
+clearInterval(countdownInterval);
+
+document.getElementById("sessionWarning").style.display="none";
+
+countdown = WARNING_TIME;
+
+inactivityTimer=setTimeout(showWarning,(SESSION_TIME-WARNING_TIME)*1000);
+
+}
+
+function showWarning(){
+
+document.getElementById("sessionWarning").style.display="block";
+
+countdownInterval=setInterval(function(){
+
+countdown--;
+document.getElementById("sessionCountdown").innerText=countdown;
+
+if(countdown<=0){
+
+clearInterval(countdownInterval);
+window.location.href="/login/";
+
+}
+
+},1000);
+
+}
+
+function extendSession(){
+
+fetch(window.location.href).then(()=>{
+
+resetTimers();
+
+});
+
+}
+
+["click","mousemove","keydown","scroll"].forEach(function(event){
+
+document.addEventListener(event,resetTimers);
+
+});
+
+resetTimers();
+
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+

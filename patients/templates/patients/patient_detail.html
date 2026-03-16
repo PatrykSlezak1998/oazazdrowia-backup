@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>
+Pacjent: {{ patient.first_name }} {{ patient.last_name }}
+</h2>
+
+<p>
+<strong>PESEL:</strong> {{ patient.pesel }}
+</p>
+
+<p>
+<strong>Wiek:</strong> {{ patient.age }}
+</p>
+
+<p>
+<strong>Kategoria:</strong> {{ patient.category }}
+</p>
+
+<hr>
+
+<h3>Wizyty</h3>
+
+<table border="1" cellpadding="8">
+
+<tr>
+<th>Data</th>
+<th>HbA1c</th>
+<th>eGFR</th>
+<th>Nadciśnienie</th>
+<th>Otyłość</th>
+</tr>
+
+{% for visit in visits %}
+
+<tr>
+<td>{{ visit.date }}</td>
+<td>{{ visit.hba1c }}</td>
+<td>{{ visit.egfr }}</td>
+<td>{{ visit.hypertension }}</td>
+<td>{{ visit.obesity }}</td>
+</tr>
+
+{% empty %}
+
+<tr>
+<td colspan="5">Brak wizyt</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}
+

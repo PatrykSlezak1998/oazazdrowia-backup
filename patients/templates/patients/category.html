@@ -1,0 +1,213 @@
+{% extends 'patients/base.html' %}
+
+{% block content %}
+
+{% if is_i50 %}
+
+<!-- ========================= -->
+<!-- I50 – WYBÓR NYHA -->
+<!-- ========================= -->
+
+<div style="text-align:center; margin-top:60px;">
+
+    <div style="position:absolute; right:40px; top:40px;">
+        <a href="{% url 'i50_priority' %}"
+           style="padding:12px 35px; background:#2c3e50; color:white; border-radius:12px; text-decoration:none; font-weight:bold; font-size:16px;">
+            Priorytetowi pacjenci
+        </a>
+    </div>
+
+    <h1 style="font-size:56px; margin-bottom:40px;">
+        (I50) Kwalifikacja do flozyn
+    </h1>
+
+    <h3 style="font-size:30px; font-weight:normal; margin-bottom:70px;">
+        Czy podczas codziennych czynności odczuwa Pan/Pani duszność,
+        zmęczenie lub kołatanie serca?
+        Jeśli tak – przy jakich sytuacjach?
+    </h3>
+
+    <div style="
+        display:grid;
+        grid-template-columns: 1fr 1fr;
+        gap:55px;
+        max-width:1050px;
+        margin:0 auto;
+    ">
+
+       <a href="{% url 'i50_result' 1 %}" class="nyha-btn nyha1">
+           <strong style="font-size:28px;">I</strong> | <span class="nyha-text">Brak ograniczenia aktywności fizycznej</span>
+           <div class="nyha-desc">
+               Objawy tylko przy bardzo dużym wysiłku (np. intensywny sport).
+           </div>
+       </a>
+
+       <a href="{% url 'i50_result' 2 %}" class="nyha-btn nyha2">
+           <strong style="font-size:28px;">II</strong> | <span class="nyha-text">Niewielkie ograniczenie aktywności fizycznej</span>
+           <div class="nyha-desc">
+               Szybki marsz, wejście po schodach, marsz pod górę, większy wysiłek.
+           </div>
+       </a>
+
+       <a href="{% url 'i50_result' 3 %}" class="nyha-btn nyha3">
+           <strong style="font-size:28px;">III</strong> | <span class="nyha-text">Znaczne ograniczenie aktywności fizycznej</span>
+           <div class="nyha-desc">
+               Przejście 100–200 m, wejście na 1 piętro, lekkie prace.
+           </div>
+       </a>
+
+       <a href="{% url 'i50_result' 4 %}" class="nyha-btn nyha4">
+           <strong style="font-size:28px;">IV</strong> | <span class="nyha-text">Objawy w spoczynku</span>
+           <div class="nyha-desc">
+               Trudność przy podstawowych czynnościach (chodzenie po pokoju, ubieranie się).
+           </div>
+       </a>
+
+    </div>
+
+</div>
+
+<style>
+.nyha-btn {
+    padding:40px 25px; /* większy padding, tekst mieści się w jednej linii */
+    font-size:20px;
+    border-radius:12px;
+    text-decoration:none;
+    font-weight:bold;
+    display:block;
+    transition: transform 0.2s;
+}
+
+/* Hover */
+.nyha-btn:hover {
+    transform: scale(1.05);
+}
+
+/* Rzymskie cyfry czarne */
+.nyha-btn strong {
+    color: black;
+}
+
+/* Lekko powiększony tekst obok cyfr */
+.nyha-text {
+    font-size:22px;
+    font-weight:bold;
+}
+
+/* Opis w divzie pod tekstem */
+.nyha-desc {
+    font-size:18px;
+    font-weight:normal;
+    margin-top:8px;
+}
+
+/* Kolory tła dla poziomów NYHA */
+.nyha1 { background-color: #00ca54e3; color: #000000; } /* zielony */
+.nyha2 { background-color: #ffcc00de; color: #000000; } /* żółty, czarny tekst dla kontrastu */
+.nyha3 { background-color: #ff7700d7; color: #000000; } /* pomarańczowy */
+.nyha4 { background-color: #ff1900b9; color: #000000; } /* czerwony */
+</style>
+
+{% else %}
+
+<!-- ========================= -->
+<!-- STANDARD TABELA (E11, N18, I50_PRIORITY) -->
+<!-- ========================= -->
+
+<div style="max-width:1100px; margin:0 auto; position:relative;">
+
+    <!-- 🔥 NOWY ŁADNY TYTUŁ -->
+    <h1 style="
+        font-size:42px;
+        font-weight:800;
+        margin-bottom:30px;
+        color:#2c3e50;
+        border-bottom:4px solid #1e90ff;
+        padding-bottom:10px;
+        letter-spacing:1px;
+    ">
+        {{ category_name }}
+    </h1>
+
+    {% if not is_i50_priority %}
+    <a href="{% url 'delete_data' category_name %}" style="
+        position:absolute;
+        top:0;
+        right:0;
+        padding:10px 20px;
+        background:#2c3e50;
+        color:white;
+        border-radius:8px;
+        text-decoration:none;
+        font-weight:bold;">
+        Usuń dane
+    </a>
+    {% endif %}
+
+    <!-- 🔥 FILTRY -->
+    <form method="get" style="margin-bottom:20px; display:flex; gap:15px; flex-wrap:wrap;">
+
+        <input type="text" name="pesel_filter" placeholder="Filtruj po PESEL"
+               value="{{ request.GET.pesel_filter }}"
+               style="padding:8px; font-size:16px;">
+
+        <select name="wynik_filter" style="padding:8px; font-size:16px;">
+            <option value="">-- Filtruj po Wyniku --</option>
+            <option value="KWALIFIKUJE SIĘ" {% if request.GET.wynik_filter == "KWALIFIKUJE SIĘ" %}selected{% endif %}>KWALIFIKUJE SIĘ</option>
+            <option value="None" {% if request.GET.wynik_filter == "None" %}selected{% endif %}>None</option>
+        </select>
+
+        <button type="submit"
+                style="padding:10px 20px; font-size:16px; background:#2c3e50; color:white; border:none; border-radius:8px;">
+            Filtruj
+        </button>
+
+    </form>
+
+    {% if data %}
+        <table style="border-collapse: collapse; width:100%; margin:0 auto; text-align:center;">
+            <thead>
+                <tr>
+                    {% for key in data.0.data.keys %}
+                        <th style="border:1px solid #ddd; padding:10px; font-size:16px;">{{ key }}</th>
+                    {% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in data %}
+                        <tr>
+                            {% for key, value in row.data.items %}
+                                {% if key == "PACJENT" and is_i50_priority %}
+                                    <td style="border:1px solid #ddd; padding:10px; font-size:16px;">
+                                        <a href="{% url 'i50_priority_profile' row.id %}"
+                                           style="font-weight:bold; text-decoration:none; color:#1e90ff;">
+                                            {{ value }}
+                                        </a>
+                                    </td>
+                                {% else %}
+                                    <td style="border:1px solid #ddd; padding:10px; font-size:16px;">
+                                        {{ value }}
+                                    </td>
+                                {% endif %}
+                            {% endfor %}
+                        </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p style="text-align:center; margin-top:30px; font-size:18px;">
+            Brak danych w tej kategorii.
+        </p>
+    {% endif %}
+
+</div>
+
+{% endif %}
+
+{% endblock %}
+
+
+
+
+
+

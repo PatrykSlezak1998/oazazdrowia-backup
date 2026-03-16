@@ -1,0 +1,16 @@
+{% extends 'patients/base.html' %}
+{% block content %}
+<div style="text-align:center; margin-top:100px;">
+    <h2>Czy na pewno chcesz usunąć plik <strong>{{ file.file.name|slice:"8:" }}</strong>?</h2>
+
+    <form method="post" style="margin-top:30px;">
+        {% csrf_token %}
+        <button type="submit" style="padding:10px 20px; background:red; color:white; border:none; border-radius:8px; font-weight:bold;">
+            Tak, usuń
+        </button>
+        <a href="{% url 'manage_files' %}" style="padding:10px 20px; background:#2c3e50; color:white; border-radius:8px; text-decoration:none; font-weight:bold; margin-left:10px;">
+            Anuluj
+        </a>
+    </form>
+</div>
+{% endblock %}

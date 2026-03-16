@@ -1,0 +1,43 @@
+{% extends 'patients/base.html' %}
+{% block content %}
+
+<h1 style="text-align:center; font-size:42px; margin-bottom:40px;">
+    Repozytorium plików
+</h1>
+
+{% if files %}
+<div style="display:flex; justify-content:center;">
+<table style="border-collapse:collapse; min-width:900px; text-align:center;">
+
+<thead>
+<tr style="background:#2c3e50; color:white;">
+<th style="padding:12px;">Kategoria</th>
+<th style="padding:12px;">Nazwa pliku</th>
+<th style="padding:12px;">Data</th>
+<th style="padding:12px;">Usuń</th>
+</tr>
+</thead>
+
+<tbody>
+{% for file in files %}
+<tr>
+<td style="border:1px solid #ddd; padding:10px;">{{ file.category }}</td>
+<td style="border:1px solid #ddd; padding:10px;">{{ file.file.name|cut:"imports/" }}</td>
+<td style="border:1px solid #ddd; padding:10px;">{{ file.uploaded_at|date:"d.m.Y H:i" }}</td>
+<td style="border:1px solid #ddd; padding:10px;">
+<a href="{% url 'delete_file' file.id %}"
+style="background:#e74c3c;color:white;padding:6px 12px;border-radius:6px;text-decoration:none;">
+🗑
+</a>
+</td>
+</tr>
+{% endfor %}
+</tbody>
+
+</table>
+</div>
+{% else %}
+<p style="text-align:center;">Brak zaimportowanych plików.</p>
+{% endif %}
+
+{% endblock %}

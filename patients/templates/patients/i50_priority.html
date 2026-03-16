@@ -1,0 +1,36 @@
+{% extends 'patients/base.html' %}
+
+{% block content %}
+
+<h1 style="margin-bottom:30px;">
+    {{ title }}
+</h1>
+
+{% if data %}
+    <table border="1" cellpadding="6" cellspacing="0">
+        <thead>
+            <tr>
+                {% for key, value in data.0.data.items %}
+                    <th>{{ key }}</th>
+                {% endfor %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in data %}
+                <tr>
+                    {% for key, value in row.data.items %}
+                        <td>{{ value }}</td>
+                    {% endfor %}
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>Brak zaimportowanych danych dla I50.</p>
+{% endif %}
+
+<p style="margin-top:30px;">
+    <a href="{% url 'category' 'I50' %}">← Powrót do I50</a>
+</p>
+
+{% endblock %}

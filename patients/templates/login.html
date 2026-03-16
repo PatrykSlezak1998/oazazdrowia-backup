@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Logowanie - Kwalifikacje do Flozyn</title>
+
+<style>
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #f0f2f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* PANEL LOGOWANIA */
+
+.login-container {
+    background: white;
+    padding: 50px 60px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+    text-align: center;
+    width: 420px;
+}
+
+/* TYTUŁ */
+
+.login-container h1 {
+    font-size: 38px;
+    margin-bottom: 10px;
+    color: #1e1e2f;
+}
+
+.login-container h2 {
+    margin-bottom: 30px;
+    color: #555;
+}
+
+/* INPUTY */
+
+input[type="text"],
+input[type="password"] {
+
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 18px;
+
+    border-radius: 8px;
+    border: 1px solid #ccc;
+
+    font-size: 16px;
+}
+
+/* PRZYCISK */
+
+button {
+
+    width: 100%;
+    padding: 14px;
+
+    border-radius: 10px;
+    border: none;
+
+    background: #1e90ff;
+    color: white;
+
+    font-size: 18px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: background 0.3s, transform 0.2s;
+}
+
+button:hover {
+    background: #1c86ee;
+    transform: scale(1.03);
+}
+
+/* BŁĄD */
+
+.error {
+    color: red;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="login-container">
+
+<h1>Kwalifikacje do Flozyn</h1>
+<h2>Logowanie</h2>
+
+{% if form.errors %}
+<div class="error">
+Nieprawidłowy login lub hasło
+</div>
+{% endif %}
+
+<form method="post" id="loginForm">
+
+{% csrf_token %}
+
+<input type="text" id="username" name="username" placeholder="Login" required>
+
+<input type="password" id="password" name="password" placeholder="Hasło" required>
+
+<button type="submit">Zaloguj się</button>
+
+</form>
+
+</div>
+
+<script>
+
+/* focus w polu login po otwarciu strony */
+
+document.getElementById("username").focus();
+
+
+/* Enter w login przechodzi do hasła */
+
+document.getElementById("username").addEventListener("keydown", function(event) {
+
+    if (event.key === "Enter") {
+
+        event.preventDefault();
+
+        document.getElementById("password").focus();
+
+    }
+
+});
+
+
+/* Enter w haśle wysyła formularz */
+
+document.getElementById("password").addEventListener("keydown", function(event) {
+
+    if (event.key === "Enter") {
+
+        document.getElementById("loginForm").submit();
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
